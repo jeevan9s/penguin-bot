@@ -71,6 +71,16 @@ I built penguin cause I wanted to create an intelligent robot from the ground up
       <img src="/media/images/penguin_controller_back_3D.png">
     </td>
   </tr>
+    <tr>
+    <td width="50%">
+      <img src="/media/images/shield-back.png">
+    </td>
+    <td width="50%">
+      <img src="media/images/shield-front.png">
+    </td>
+  </tr>
+
+    
 </table>
 
 ## Overview

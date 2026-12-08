@@ -22,12 +22,15 @@ Hybrid differential legged-wheeled biped rover for embodied AI, computer vision,
   - [Architecture](#architecture)
     - [Systems](#systems)
   - [Electrical](#electrical)
+  - [Controller PCB](#controller-pcb)
     - [Power System](#power-system)
     - [Microcontroller](#microcontroller)
     - [Motor Drivers](#motor-drivers)
     - [Vision Interface](#vision-interface)
     - [Sensor and I2C Interface](#sensor-and-i2c-interface)
     - [Bugs](#bugs)
+  - [Perception Shield PCB](#perception-shield-pcb)
+    - [BOM](#bom)
   - [Mechanical](#mechanical-1)
     - [Chassis](#chassis)
     - [Leg Assembly](#leg-assembly)
@@ -71,6 +74,16 @@ I built penguin cause I wanted to create an intelligent robot from the ground up
       <img src="/media/images/penguin_controller_back_3D.png">
     </td>
   </tr>
+    <tr>
+    <td width="50%">
+      <img src="/media/images/shield-back.png">
+    </td>
+    <td width="50%">
+      <img src="media/images/shield-front.png">
+    </td>
+  </tr>
+
+    
 </table>
 
 ## Overview
@@ -115,6 +128,8 @@ Below is a list of features from power circuits to various peripherals.
 ### Systems
 
 ## Electrical
+
+## Controller PCB
 
 This section provides low-level explanations of the significant circuits of each "module" of the controller.
 
@@ -382,6 +397,21 @@ Decoupling capacitors and shutdown pull-ups are placed locally.
 - Misoriented cam header -- fixed with an extenison board + B-Type FPC cable
 - DRV8833 VM and VINT pins missing GND connection
 - Buzzer and RGB LED pins need clock signal but wired to MCP pins.
+
+## Perception Shield PCB
+
+This section briefly looks at the sensing shield PCB that is the hardware basis for Penguin's perception system.
+
+- Circuit wise, all connectors have local electrostatic discharge protecion (something I didn't add in the first controller rev.), and some bulk decoupling 
+- Sensors contain respective local decoupling capacitors, and everything runs on I2C 
+
+### BOM
+- **Molex Nano-Fit 7-Pin SMD-V** - link to controller
+- **Standard 4P Header SMD-V** - connects to I2C display
+- **TPDXE001 ESD Protection (TVS arrays)** - ESD protection
+- **VL53L0CXV ToF Sensor** - distance-related sensing
+- **VEML6030 Light Sensor** - digital ambient light sensor
+- **AHT20 Temp/Humidity Monitor** - environmental sensor
 
 ## Mechanical
 

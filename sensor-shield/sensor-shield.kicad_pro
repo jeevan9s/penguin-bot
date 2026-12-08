@@ -809,7 +809,7 @@
         "uuid": "5d1d20af-4451-4382-90fb-ea51e36385ca"
       }
     ],
-    "used_designators": "U1-8,R1,J1-2,J4,D1,#PWR1-20,C1-11",
+    "used_designators": "U1-8,R1,J1-2,J4,D1,#PWR1-20,C1-11,H1-4",
     "variants": []
   },
   "sheets": [

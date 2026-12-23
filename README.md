@@ -60,10 +60,10 @@ I built penguin cause I wanted to create an intelligent robot from the ground up
   </tr>
   <tr>
     <td width="50%">
-      <img src="/media/images/penguin_body_front_3D.png">
+      <img src="/media/images/cad/chassis/asm1.gif" alt="Animated Penguin chassis assembly">
     </td>
     <td width="50%">
-      <img src="media/images/penguin_body_side_3D.png">
+      <img src="/media/images/cad/chassis/assembly.png" alt="Penguin chassis and limb assembly">
     </td>
   </tr>
     <tr>
@@ -121,7 +121,7 @@ Below is a list of features from power circuits to various peripherals.
 - Three-layer internal stackup for housing motors, controller board, and routing cables.
 - Integrated vents and ports for sensors and devices, air flow, and weight reduction.
 - Hybrid locomotion system with wheels and legs.
-- Multi-bar leg assembly - pivot arm, mounting arm (hip), leg.
+- Articulated limb assembly with a hip arm and leg.
 
 ## Architecture
 
@@ -419,120 +419,71 @@ This section provides insight on the mechanical components of Penguin: the chass
 
 In no way am I a CAD-expert, so this was definitely a learning experience with lots of iteration.
 
-Projected geomtery was clutch.
+Projected geometry was clutch.
 
 I used Fusion360 to design everything.
 
 ### Chassis
 
-The chassis consists of several components attatched with pegs and magnets.
+The chassis brings the electronics, power system, sensors, and hip motors together in a compact enclosure. It consists of a base, front panel, and removable cover, with acrylic also used in parts of the chassis alongside the printed components.
+
+The base provides the structural foundation, while the front panel presents the sensing hardware and display. Openings around the body accommodate components and connections, and the limb assemblies extend from the sides.
 
 <p align="center">
-  <img src="/media/images/penguin_body_front_3D.png" width="500">
+  <img src="/media/images/cad/chassis/assembly.png" alt="Chassis and limb assembly" width="500">
 </p>
 
-**Base Plate**
+**Base**
 
-The base plate forms the start of the internal stack-up.
+The base forms the floor and lower walls of the chassis. Raised mounting posts support the internal stack-up and provide attachment points for components above the floor.
 
-It contains Servo pads for the hip motors to rest on, a port for an ON/OFF switch, and a battery slot with vents.
+The side walls include openings for the hip assemblies and other components, as well as elongated cutouts for access and routing. The underside has additional openings and a recessed area, making use of the space below the internal assembly. The two views show the base from inside and underneath.
 
-It acts as the "floor" of the Servo bay and the bottom of the chassis.
+<table><tr><td width="50%"><img src="/media/images/cad/chassis/base_plate.png" alt="Chassis base interior"></td><td width="50%"><img src="/media/images/cad/chassis/base_plate2.png" alt="Chassis base underside"></td></tr></table>
 
-It connects to the rest of the chassis through pegs to insert into the inside face of each wall, as well as the nose.
+**Front Panel**
 
 <p align="center">
-  <img src="/media/images/cad/chassis/base.png" width="400">
+  <img src="/media/images/cad/chassis/front_panel.png" alt="Chassis front panel" width="400">
 </p>
 
-**Side Walls**
+The front panel closes the front of the chassis and brings Penguin's sensing and display interfaces together. It provides openings for the perception shield PCB and its sensors, the camera, and the OLED screen.
 
-<table><tr><td width="50%"><img src="/media/images/cad/chassis/lwall.png"></td><td width="50%"><img src="/media/images/cad/chassis/rwall.png"></td></tr></table>
+The camera sits above the sensor openings, with the display visible below. This arrangement lets the sensing hardware face forward while keeping the electronics within the chassis.
 
-The side-walls enclose the internal stack-up, and provide mounting points for several chassis components.
-
-Mounting tabs are on the inside of each wall for board mounting.
-
-They have cutouts for the Servo shafts, arm joints, and house components like the external antenna.
-The top face has short holes for magnets that align with holes on the lid.
-
-**Nose**
+**Cover**
 
 <p align="center">
-  <img src="/media/images/cad/chassis/nose_s.png" width="400">
+  <img src="/media/images/cad/chassis/cover.png" alt="Chassis cover" width="400">
 </p>
 
-The nose contains ports for the ToF sensors, and an OLED screen.
+The cover wraps over the top of the chassis and extends down at the sides. It snaps into place magnetically, so it can be removed to reach the electronics and wiring without permanently enclosing them.
 
-There is also an open face cable port connecting to the controller bay for routing.
-
-It mounts to each walls with pegs and magnets, as well as to the base plate.
-
-**Stern**
-
-<p align="center">
-  <img src="/media/images/cad/chassis/stern.png" width="400">
-</p>
-
-The stern features a USB-port and snaps to the walls via pegs.
-
-**Lid**
-
-<p align="center">
-  <img src="/media/images/cad/chassis/lid.png" width="400">
-</p>
-
-The lid contains a magnet cutouts for mounting the camera mount, and is magnetically mounted on the top surface of the walls and nose.
-
-**Camera Mount**
-
-<p align="center">
-  <img src="/media/images/cad/chassis/cam_mount.png" width="400">
-</p>
-
-The mount features a porthole for the OV2640 camera lens, and corresponding magnet cutouts for mating with the roof.
+Long slots across the top and openings in the sides provide ventilation. The raised features along the top are integrated into the cover's shape.
 
 ### Leg Assembly
 
-<p align="center">
-  <img src="/media/images/cad/legs/leg_assembly.png" width="400">
-</p>
+Each side of the robot has an articulated limb made up of an arm at the hip and a leg extending toward the wheel. The hip servo drives the arm, while the joint between the arm and leg allows the limb to change position.
 
-The leg assembly consists of the Servo mounting arm, pivot arm, and the wheel hub assembly.
-
-**Mounting Arm**
+**Arm**
 
 <p align="center">
-  <img src="/media/images/cad/legs/mounting_arm.png" width="400">
+  <img src="/media/images/cad/limbs/arm.png" alt="Hip arm" width="400">
 </p>
 
-This is the contact point between the leg assembly and the hip motor, it's responsible for driving the assembly.
+The arm is the link between the hip servo and the leg. The round motor-side end has a pattern of mounting holes for attachment to the servo, and the forked opposite end provides a joint for the leg.
 
-The Servo uses the disc-horn, and fits into a cutout on the mounting arm, and is secured in with the stock machine screw into the shaft.
+The recessed section along the arm removes material between the two ends. Its compact shape keeps the connection close to the side of the chassis while leaving the leg free to articulate.
 
-The end of the arm mounts onto the wheel hub assembly using bearings on each hole, an M3 shoulder bolt, and a nut.
-
-**Pivot Arm**
+**Leg**
 
 <p align="center">
-  <img src="/media/images/cad/legs/pivot.png" width="400">
+  <img src="/media/images/cad/limbs/leg.png" alt="Leg" width="400">
 </p>
 
-The pivot arm maintains proper orientation for the assembly as the suspension moves up and down.
+The leg extends from the arm toward the wheel assembly. One end connects at the arm joint, while the opposite end provides mounting features for the wheel hardware.
 
-It uses the same mounting as the mounting arm (bearing, shoulder bolt, nut), and is mounted slightly higher at a 40° angle on the wheel hub assembly.
-
-**Wheel Hub Assembly**
-
-<p align="center">
-  <img src="/media/images/cad/legs/leg.png" width="400">
-</p>
-
-This component houses the N20 motors through a cutout and U-Channel cover to secure them.
-
-The top of the assembly contains the two mounting points for the pivot and mounting arms.
-
-Cables are routed up the back side of it.
+The long central slot removes material from the link, and the rounded ends leave space around the mounting holes. Together with the driven hip arm, the leg supports the robot's hybrid legged-wheeled locomotion.
 
 ## Firmware
 

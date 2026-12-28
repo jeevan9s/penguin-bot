@@ -41,7 +41,7 @@ Penguin's electronics are split between a custom controller PCB and a perception
 | Expander | `MCP23017`, I2C digital I/O |
 | Motors | `N20` wheel-hub motors, `DRV8833`, encoder feedback |
 | Servos | `DS3218` 20kg hip motors, PWM control |
-| Camera | `OV2640`, FPC, 8-bit parallel interface |
+| Camera | `OV2640`, 8-bit parallel interface |
 | IMU | `LSM6DSL` |
 | ToF | Three `VL53L0X` sensors, I2C |
 | Shield ToF sensor | `VL53L0CXV` |

@@ -6,18 +6,19 @@ A hybrid differential legged-wheeled biped rover for embodied AI, computer visio
 
 **Status:** Controller assembled; firmware bench-tested. Awaiting mechanical integration while AI-driven pipelines are in development.
 
-## Contents
+<details>
+<summary>Contents</summary>
 
-- [Penguin](#penguin)
-  - [Contents](#contents)
-  - [Overview](#overview)
-  - [Hardware](#hardware)
-  - [Power](#power)
-  - [Firmware](#firmware)
-  - [Networking and GUI](#networking-and-gui)
-  - [Mechanical](#mechanical)
-  - [Rev 1 Bugs](#rev-1-bugs)
-  - [Gallery](#gallery)
+- [Overview](#overview)
+- [Hardware](#hardware)
+- [Power](#power)
+- [Firmware](#firmware)
+- [Networking and GUI](#networking-and-gui)
+- [Mechanical](#mechanical)
+- [Rev 1 Improvements](#rev-1-improvements)
+- [Gallery](#gallery)
+
+</details>
 
 ---
 
@@ -27,27 +28,31 @@ I started Penguin to build an intelligent robot from the ground up. It began as 
 
 | Controller | Chassis |
 |---|---|
-| ![Controller](media/images/contoller-spec.jpeg) | ![Penguin chassis](media/images/cad/chassis/assembly.png) |
+| ![Controller](media/images/controller-spec.jpeg) | ![Penguin chassis](media/images/cad/chassis/assembly.png) |
 
 ## Hardware
+
+Penguin's electronics are split between a custom controller PCB and a perception shield, with the controller integrating compute, power, motor drive, and I/O. The design combines direct ESP32-S3 camera and control signals with I2C GPIO expansion, and shares 5V from USB or the battery buck; firmware is bench-tested ahead of mechanical integration.
 
 | Subsystem | Component / configuration |
 |---|---|
 | MCU | `ESP32-S3-WROOM-1U-N16`, 16MB flash |
 | Expander | `MCP23017`, I2C digital I/O |
 | Motors | `N20` wheel-hub motors, `DRV8833`, encoder feedback |
-| Servos | DS3218 20kg hip motors, PWM control |
+| Servos | `DS3218` 20kg hip motors, PWM control |
 | Camera | `OV2640`, FPC, 8-bit parallel interface |
-| IMU | LSM6DSL |
+| IMU | `LSM6DSL` |
 | ToF | Three `VL53L0X` sensors, I2C |
 | Display | Mini OLED, I2C |
 | Indicators | RGB LED, passive LEDs, passive buzzer |
 
-**full hardware spec** [Hardware circuits and perception shield](docs/hardware.md)
+**Full hardware spec:** [Hardware circuits and perception shield](docs/hardware.md)
 
 ---
 
 ## Power
+
+Power distribution separates the protected battery input, regulated logic rails, and switched motor supply. USB and battery-derived 5V are combined for the logic path, while the battery rail also supplies motor power; the table summarizes the main stages.
 
 | Rail / function | Configuration |
 |---|---|
@@ -58,13 +63,30 @@ I started Penguin to build an intelligent robot from the ground up. It began as 
 | OR-ing | Dual `LM66100` ideal-diode controllers combine USB 5V and buck 5V |
 | Logic LDO | `AMS1117`, 5V to 3.3V |
 | CMOS motor switch | Controlled `VMOT = 7.4V`; local buck produces `VSERVO = 5V` |
-| Voltage sensing | $R_1=100\,k\Omega$, $V_{batt}=7.4V$, $V_{out}=2.8V$, $R_2\approx47k\Omega$ |
+| Voltage sensing | $R_1=100\,k\Omega$, $V_{batt}=7.4V$, $V_{out}=2.8V$ / $R_2\approx47\,k\Omega$ *(verify)* |
+
+<details>
+<summary>Power-path, protection, and divider notes</summary>
+
+The 7.4V LiPo input uses a 12V 7A fuse and PTC resettable fuse for over-current protection. A TVS diode has 9V standoff, 10V breakdown, and 15.4V clamp ratings; a P-channel MOSFET provides reverse-polarity protection. A 100µF capacitor, ferrite bead, and 0.1µF capacitor form the input π-filter.
+
+The `TPS5405DR` converts protected battery power to 5V. USB 5V and buck 5V feed dual `LM66100` ideal-diode controllers, which combine the sources and prevent backfeeding.
+
+The `HY2120` monitors Cell 1 from the nominal 3.7V balance tap and Cell 2 from nominal 7.4V `VDD`, using a dual-MOSFET to disconnect on overcharge or overdischarge. The `AMS1117` produces 3.3V from the combined 5V rail. TODO: Record the `HY2120` trip thresholds and check `AMS1117` thermal/dropout margins.
+
+For the divider, the documented values give:
+
+$$R_2=\frac{R_1V_{out}}{V_{batt}-V_{out}}=\frac{100\,\mathrm{k\Omega}\times2.8\,\mathrm{V}}{7.4\,\mathrm{V}-2.8\,\mathrm{V}}\approx60.9\,\mathrm{k\Omega}$$
+
+The calculated 60.9kΩ requirement conflicts with the table's `R2 ≈ 47 kΩ` and the 50kΩ result. With `R1 = 100 kΩ` and `R2 = 47 kΩ`, a 7.4V input gives approximately 2.37V, not 2.8V. TODO: Confirm divider resistor values and ADC target.
+
+</details>
 
 ---
 
 ## Firmware
 
-Firmware is C++ with the Arduino framework via PlatformIO. The implementation is divided into HAL drivers, a core locomotion engine, behaviour logic, and networking.
+Firmware is organized from hardware drivers through locomotion and behaviour to network services. Written in C++ with Arduino via PlatformIO, it schedules telemetry updates and provides the camera stream; firmware has been bench-tested.
 
 | Layer | Responsibility |
 |---|---|
@@ -82,11 +104,13 @@ Firmware is C++ with the Arduino framework via PlatformIO. The implementation is
 
 ![Firmware architecture and data flow](media/flow.png)
 
-**full firmware spec:** [Firmware classes, controllers, and telemetry](docs/firmware.md)
+**Full firmware spec:** [Firmware classes, controllers, and telemetry](docs/firmware.md)
 
 ---
 
 ## Networking and GUI
+
+The controller exposes status, telemetry, and camera services over HTTP and WebSocket. The local dashboard consumes the telemetry connection and displays camera, IMU, proximity, and motor data.
 
 | Endpoint | Protocol / format | Purpose |
 |---|---|---|
@@ -94,11 +118,27 @@ Firmware is C++ with the Arduino framework via PlatformIO. The implementation is
 | `ws://<controller-ip>/ws` | WebSocket JSON | Telemetry packet |
 | `http://<controller-ip>/stream` | HTTP MJPEG, `multipart/x-mixed-replace` | Live camera feed |
 
-The dashboard is a local Next.js web application with live camera, IMU/Three.js visualization, proximity visualization, and motor speedometer views.
+The local Next.js dashboard renders the live camera feed, Three.js IMU-driven board view, proximity data, and motor speedometer.
+
+<details>
+<summary>WebSocket telemetry schema</summary>
+
+The `ws://<controller-ip>/ws` endpoint sends a timestamp and these fields:
+
+| Object | Fields |
+|---|---|
+| `imu` | `pitch`, `roll`, `yaw`, `accX`, `accY`, `accZ`, `temp` |
+| `battery` | `voltage`, `SOC`, `connected` |
+| `sensL`, `sensM`, `sensR` | `proximity`, `obstacleDetected` |
+| `motorL`, `motorR` | `position`, `RPM`, `running` |
+
+</details>
 
 ---
 
 ## Mechanical
+
+Penguin's mechanical system combines a three-layer enclosure for motors, controller, and cables with articulated wheel-and-leg assemblies. The chassis packages the sensing hardware at its front panel; mechanical integration is pending.
 
 | Assembly | Function |
 |---|---|
@@ -108,17 +148,26 @@ The dashboard is a local Next.js web application with live camera, IMU/Three.js 
 | Hip arm | Links hip servo to articulated leg |
 | Leg | Links arm joint to wheel hardware |
 
-The compact enclosure uses a three-layer internal stack-up for motors, the controller board, and cable routing.
-
 ![Penguin chassis and limb assembly](media/images/cad/chassis/assembly.png)
 
-**full mechanical spec** [Mechanical CAD parts](docs/mechanical.md)
+**Full mechanical spec:** [Mechanical CAD parts](docs/mechanical.md)
 
-## Rev 1 Bugs
+---
 
-- Reversed camera header; addressed by an extension board and B-Type FPC cable.
-- `DRV8833` `VM` and `VINT` pins are missing GND ties.
-- Buzzer and RGB LED require a clock signal but are routed to `MCP23017` pins.
+## Rev 1 Improvements
+
+Three Rev 1 errata were identified during bring-up and are tracked for Rev 2.
+
+<details>
+<summary>Rev 1 errata and Rev 2 actions</summary>
+
+| Erratum / as-built condition | Workaround or Rev 2 action |
+|---|---|
+| `DRV8833` `VM` and `VINT` pins are missing GND ties. | Add the specified GND ties and verify the schematic before release. |
+| Camera header is reversed. | Rev 1 workaround: extension board with B-Type FPC cable. Correct the header orientation in Rev 2. |
+| Buzzer and RGB LED require a clock signal but are routed to `MCP23017` pins. | TODO: Select MCU outputs after checking the schematic. |
+
+</details>
 
 ---
 
@@ -126,8 +175,12 @@ The compact enclosure uses a three-layer internal stack-up for motors, the contr
 
 ![Penguin selfie](media/images/penguin_selfie.png)
 
+*Controller bench capture with status LEDs illuminated.*
+
 ![Penguin face](media/images/penguin_face.jpg)
+
+*Chassis front panel with the display installed.*
 
 ---
 
-Jeevan Sanchez, 2026
+© 2026 Jeevan Sanchez · License: not specified.

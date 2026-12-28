@@ -17,6 +17,7 @@ A hybrid differential legged-wheeled biped rover for embodied AI, computer visio
   - [Networking and GUI](#networking-and-gui)
   - [Mechanical](#mechanical)
   - [Rev 1 Improvements](#rev-1-improvements)
+  - [Folder Structure](#folder-structure)
   - [Gallery](#gallery)
 
 </details>
@@ -172,6 +173,20 @@ Three Rev 1 errata were identified during bring-up and are tracked for Rev 2.
 | Buzzer and RGB LED require a clock signal but are routed to `MCP23017` pins. | TODO: Select MCU outputs after checking the schematic. |
 
 </details>
+
+---
+
+## Folder Structure
+
+| Directory | Contents |
+|---|---|
+| [`companion/`](companion/) | Mapping, transport, and vision directories |
+| [`controller/`](controller/) | Controller PCB design and fabrication files |
+| [`dashboard/`](dashboard/) | Dashboard application |
+| [`docs/`](docs/) | Hardware, firmware, and mechanical references |
+| [`firmware/`](firmware/) | Controller firmware |
+| [`media/`](media/) | Project images and diagrams |
+| [`shield/`](shield/) | Perception shield PCB design files |
 
 ---
 

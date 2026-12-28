@@ -183,7 +183,7 @@ Three Rev 1 errata were identified during bring-up and are tracked for Rev 2.
 
 ![Penguin face](media/images/penguin_face.jpg)
 
-*Chassis front panel with the display installed.*
+*V1 Chassis front panel with the display installed.*
 
 ---
 

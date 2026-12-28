@@ -9,14 +9,15 @@ A hybrid differential legged-wheeled biped rover for embodied AI, computer visio
 <details>
 <summary>Contents</summary>
 
-- [Overview](#overview)
-- [Hardware](#hardware)
-- [Power](#power)
-- [Firmware](#firmware)
-- [Networking and GUI](#networking-and-gui)
-- [Mechanical](#mechanical)
-- [Rev 1 Improvements](#rev-1-improvements)
-- [Gallery](#gallery)
+- [Penguin](#penguin)
+  - [Overview](#overview)
+  - [Hardware](#hardware)
+  - [Power](#power)
+  - [Firmware](#firmware)
+  - [Networking and GUI](#networking-and-gui)
+  - [Mechanical](#mechanical)
+  - [Rev 1 Improvements](#rev-1-improvements)
+  - [Gallery](#gallery)
 
 </details>
 
@@ -32,7 +33,7 @@ I started Penguin to build an intelligent robot from the ground up. It began as 
 
 ## Hardware
 
-Penguin's electronics are split between a custom controller PCB and a perception shield, with the controller integrating compute, power, motor drive, and I/O. The design combines direct ESP32-S3 camera and control signals with I2C GPIO expansion, and shares 5V from USB or the battery buck; firmware is bench-tested ahead of mechanical integration.
+Penguin's electronics are split between a custom controller PCB and a perception shield, with the controller integrating compute, power, motor drive, and I/O. The design combines direct OV2640 camera and control signals with I2C GPIO expansion, and shares 5V from USB or the battery buck; hardware is bench-tested with firmware ahead of mechanical integration.
 
 | Subsystem | Component / configuration |
 |---|---|
@@ -43,6 +44,9 @@ Penguin's electronics are split between a custom controller PCB and a perception
 | Camera | `OV2640`, FPC, 8-bit parallel interface |
 | IMU | `LSM6DSL` |
 | ToF | Three `VL53L0X` sensors, I2C |
+| Shield ToF sensor | `VL53L0CXV` |
+| Shield ambient-light sensor | `VEML6030` |
+| Shield temperature/humidity sensor | `AHT20` |
 | Display | Mini OLED, I2C |
 | Indicators | RGB LED, passive LEDs, passive buzzer |
 
@@ -183,4 +187,4 @@ Three Rev 1 errata were identified during bring-up and are tracked for Rev 2.
 
 ---
 
-© 2026 Jeevan Sanchez · License: not specified.
+*Jeevan Sanchez, 2026*

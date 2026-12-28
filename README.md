@@ -1,25 +1,33 @@
 # Penguin
 
-**P**erception-**E**nabled **N**avigation and **G**eneral-**U**tility **IN**telligence: a hybrid differential legged-wheeled biped rover for embodied AI, computer vision, and autonomous navigation.
+> **P**erception-**E**nabled **N**avigation and **G**eneral-**U**tility **IN**telligence
 
-- Initializes hardware drivers and locomotion state.
-- Starts the asynchronous HTTP, WebSocket, and MJPEG camera services.
-- Reads IMU, ToF, encoder, and battery telemetry on scheduled intervals.
-- Runs behaviour routines for stance, driving, turning, and obstacle avoidance.
+A hybrid differential legged-wheeled biped rover for embodied AI, computer vision, and autonomous navigation.
 
-**Status:** Controller manufactured and partially assembled; soldering and hardware validation are in progress, and mechanical components are being printed.
+**Status:** Controller assembled; firmware bench-tested. Awaiting mechanical integration while AI-driven pipelines are in development.
 
 ## Contents
 
-- [Hardware](#hardware)
-- [Power](#power)
-- [Mechanical](#mechanical)
-- [Firmware](#firmware)
-- [Networking and GUI](#networking-and-gui)
-- [Rev 1 Bugs](#rev-1-bugs)
-- [Gallery](#gallery)
+- [Penguin](#penguin)
+  - [Contents](#contents)
+  - [Overview](#overview)
+  - [Hardware](#hardware)
+  - [Power](#power)
+  - [Firmware](#firmware)
+  - [Networking and GUI](#networking-and-gui)
+  - [Mechanical](#mechanical)
+  - [Rev 1 Bugs](#rev-1-bugs)
+  - [Gallery](#gallery)
 
 ---
+
+## Overview
+
+I started Penguin to build an intelligent robot from the ground up. It began as a maze-solving rover for a DSA class and grew into my personal robotics platform; I designed its controller PCB and chassis, and continue developing its motion and autonomy.
+
+| Controller | Chassis |
+|---|---|
+| ![Controller](media/images/contoller-spec.jpeg) | ![Penguin chassis](media/images/cad/chassis/assembly.png) |
 
 ## Hardware
 
@@ -35,12 +43,7 @@
 | Display | Mini OLED, I2C |
 | Indicators | RGB LED, passive LEDs, passive buzzer |
 
-| Visual | Description |
-|---|---|
-| ![Controller PCB front](media/images/penguin_controller_front.jpg) | Controller PCB front |
-| ![Controller PCB back](media/images/penguin_controller_back.jpg) | Controller PCB back |
-
-**Deep dive:** [Hardware circuits and perception shield](docs/hardware.md)
+**full hardware spec** [Hardware circuits and perception shield](docs/hardware.md)
 
 ---
 
@@ -56,24 +59,6 @@
 | Logic LDO | `AMS1117`, 5V to 3.3V |
 | CMOS motor switch | Controlled `VMOT = 7.4V`; local buck produces `VSERVO = 5V` |
 | Voltage sensing | $R_1=100\,k\Omega$, $V_{batt}=7.4V$, $V_{out}=2.8V$, $R_2\approx47k\Omega$ |
-
----
-
-## Mechanical
-
-| Assembly | Function |
-|---|---|
-| Base | Structural floor/lower walls, mounting posts, access and routing openings |
-| Front panel | Camera, perception sensors, and OLED mounting interfaces |
-| Cover | Magnetic removable enclosure with ventilation slots |
-| Hip arm | Links hip servo to articulated leg |
-| Leg | Links arm joint to wheel hardware |
-
-The compact enclosure uses a three-layer internal stack-up for motors, the controller board, and cable routing.
-
-![Penguin chassis and limb assembly](media/images/cad/chassis/assembly.png)
-
-**Deep dive:** [Mechanical CAD parts](docs/mechanical.md)
 
 ---
 
@@ -97,7 +82,7 @@ Firmware is C++ with the Arduino framework via PlatformIO. The implementation is
 
 ![Firmware architecture and data flow](media/flow.png)
 
-**Deep dive:** [Firmware classes, controllers, and telemetry](docs/firmware.md)
+**full firmware spec:** [Firmware classes, controllers, and telemetry](docs/firmware.md)
 
 ---
 
@@ -112,6 +97,22 @@ Firmware is C++ with the Arduino framework via PlatformIO. The implementation is
 The dashboard is a local Next.js web application with live camera, IMU/Three.js visualization, proximity visualization, and motor speedometer views.
 
 ---
+
+## Mechanical
+
+| Assembly | Function |
+|---|---|
+| Base | Structural floor/lower walls, mounting posts, access and routing openings |
+| Front panel | Camera, perception sensors, and OLED mounting interfaces |
+| Cover | Magnetic removable enclosure with ventilation slots |
+| Hip arm | Links hip servo to articulated leg |
+| Leg | Links arm joint to wheel hardware |
+
+The compact enclosure uses a three-layer internal stack-up for motors, the controller board, and cable routing.
+
+![Penguin chassis and limb assembly](media/images/cad/chassis/assembly.png)
+
+**full mechanical spec** [Mechanical CAD parts](docs/mechanical.md)
 
 ## Rev 1 Bugs
 
